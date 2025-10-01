@@ -1,0 +1,232 @@
+/* Reset and Custom Properties */
+:root {
+  --primary-gradient: linear-gradient(135deg, #667eea, #764ba2);
+  --accent-color: #ff7eb3;
+  --accent-hover: #ff4b8f;
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --link-color: #ffe082;
+  --container-bg: rgba(255, 255, 255, 0.1);
+  --result-bg: rgba(0, 0, 0, 0.2);
+  --animation-speed: 0.3s;
+}
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--primary-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Container with Animation */
+.container {
+  background: var(--container-bg);
+  padding: clamp(20px, 5vw, 40px);
+  border-radius: 15px;
+  width: min(90%, 450px);
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: containerAppear 0.5s ease-out;
+}
+
+@keyframes containerAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Title with Animation */
+.title {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  margin-bottom: 10px;
+  background: linear-gradient(to right, #fff, #e0e0e0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: titleAppear 0.8s ease-out;
+}
+
+@keyframes titleAppear {
+  from {
+    letter-spacing: 0.5em;
+    opacity: 0;
+  }
+  to {
+    letter-spacing: normal;
+    opacity: 1;
+  }
+}
+
+.subtitle {
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+  animation: fadeIn 1s ease-out;
+}
+
+/* Form with Improved Styling */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  animation: fadeIn 1s ease-out 0.3s backwards;
+}
+
+.input {
+  padding: 12px 15px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: all var(--animation-speed);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(255, 126, 179, 0.2);
+}
+
+.button {
+  padding: 12px 20px;
+  background: var(--accent-color);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all var(--animation-speed);
+  position: relative;
+  overflow: hidden;
+}
+
+.button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 126, 179, 0.4);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+/* Result with Enhanced Styling */
+.result {
+  margin-top: 20px;
+  background: var(--result-bg);
+  padding: 15px;
+  border-radius: 10px;
+  animation: fadeIn 0.5s ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  word-break: break-all;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.result a {
+  color: var(--link-color);
+  text-decoration: none;
+  font-weight: bold;
+  transition: all var(--animation-speed);
+  display: inline-block;
+}
+
+.result a:hover {
+  text-decoration: underline;
+  transform: scale(1.02);
+  text-shadow: 0 0 10px rgba(255, 224, 130, 0.5);
+}
+
+/* Loading State */
+.button.loading {
+  background: var(--accent-hover);
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* Error State */
+.input.error {
+  border-color: #ff4444;
+  background: rgba(255, 68, 68, 0.1);
+}
+
+/* Result States */
+.result.error {
+  background: rgba(255, 0, 0, 0.2);
+  border-color: rgba(255, 0, 0, 0.3);
+  color: #ffcccc;
+}
+
+.result.success {
+  background: rgba(0, 255, 0, 0.1);
+  border-color: rgba(0, 255, 0, 0.2);
+}
+
+.copy-button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.copy-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Mobile Optimizations */
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+  }
+  
+  .title {
+    font-size: 1.8rem;
+  }
+  
+  .input, .button {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .input {
+    background: rgba(255, 255, 255, 0.8);
+  }
+}
